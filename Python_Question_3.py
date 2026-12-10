@@ -123,3 +123,51 @@ assert min_shelf_height([[1, 10], [1, 1], [1, 1]], 3) == 10, "Test 7 Failed"
 assert min_shelf_height([[2, 1], [2, 5], [2, 1], [2, 1]], 4) == 6, "Test 8 Failed"
 
 print("All tests passed!")
+
+# COMMAND ----------
+
+def min_shelf_height(books, W):
+    total_height = 0      # sum of finished shelves
+    used = 0              # thickness used on the current shelf
+    tallest = 0           # tallest book on the current shelf
+
+    for thickness, height in books:
+        if used + thickness > W:      # doesn't fit, so close this shelf
+            total_height += tallest
+            used = 0
+            tallest = 0
+        used += thickness
+        tallest = max(tallest, height)
+
+    return total_height + tallest 
+
+print(min_shelf_height([[1, 3], [2, 4], [1, 2], [3, 1]], 4))
+assert min_shelf_height([[1, 3], [2, 4], [1, 2], [3, 1]], 4) == 5, "Test 1 Failed"
+assert min_shelf_height([[1, 1], [1, 1], [1, 1]], 1) == 3, "Test 2 Failed"
+assert min_shelf_height([[4, 5], [2, 3]], 4) == 8, "Test 3 Failed"
+assert min_shelf_height([[2, 5]], 4) == 5, "Test 4 Failed"
+assert min_shelf_height([[1, 1], [1, 2], [1, 3], [1, 4]], 4) == 4, "Test 5 Failed"
+assert min_shelf_height([[3, 3], [3, 3], [3, 3]], 6) == 6, "Test 6 Failed"
+assert min_shelf_height([[1, 10], [1, 1], [1, 1]], 3) == 10, "Test 7 Failed"
+assert min_shelf_height([[2, 1], [2, 5], [2, 1], [2, 1]], 4) == 6, "Test 8 Failed"
+
+print("All tests passed!")
+
+# COMMAND ----------
+
+def min_shelf_height(books, W):
+    total_height = 0
+    used = 0
+    tallest = 0
+
+    for width, height in books:
+        if used + width > W:
+            total_height += tallest
+            used = 0
+            tallest = 0
+        used += width
+        tallest = max(tallest, height)
+
+    return total_height + tallest
+
+print(min_shelf_height([[1, 3], [2, 4], [1, 2], [3, 1]], 4))
